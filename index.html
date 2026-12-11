@@ -40,7 +40,6 @@
         z-index: 10000;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
       }
-      /* Effet du Logo qui déborde */
       .logo-section {
         position: relative;
         height: 60px;
@@ -67,13 +66,13 @@
         align-items: center;
         margin: 0;
         padding: 0;
-        gap: 15px;
+        gap: 12px;
       }
       .main-nav .nav-link,
       .main-nav span {
         color: white;
         text-decoration: none;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         cursor: pointer;
         padding: 15px 5px;
@@ -82,6 +81,27 @@
       .main-nav .nav-link:hover {
         color: var(--benin-gold);
       }
+      /* Bouton Administrateur dans la barre de navigation */
+      .btn-admin-nav {
+        background-color: var(--benin-gold);
+        color: #002b1e !important;
+        padding: 8px 14px !important;
+        border-radius: 6px;
+        font-weight: 700 !important;
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.2s, background-color 0.2s;
+      }
+      .btn-admin-nav:hover {
+        background-color: #ffffff;
+        color: var(--benin-green) !important;
+      }
+      .btn-admin-nav.admin-connected {
+        background-color: #2ecc71;
+        color: #fff !important;
+      }
+
       /* Dropdown */
       .nav-item-dropdown {
         position: relative;
@@ -158,7 +178,8 @@
         border: 1px solid #ccc;
         margin-left: 8px;
       }
-      /* --- COULEURS DE FOND PERSONNALISÉES PAR PAGE --- */
+
+      /* --- COULEURS DE FOND PAR PAGE --- */
       #imagesASA {
         background-color: #ffffff;
       }
@@ -186,6 +207,9 @@
       #membre {
         background-color: #e8eaf6;
       }
+      #admin-dashboard {
+        background-color: #f0f4f8;
+      }
 
       /* --- CONTENU PRINCIPAL --- */
       .main-content {
@@ -197,7 +221,7 @@
         padding: 30px 5%;
       }
       .container-box {
-        max-width: 900px;
+        max-width: 950px;
         margin: 0 auto;
         line-height: 1.6;
       }
@@ -217,14 +241,6 @@
         max-height: 800px;
         object-fit: cover;
       }
-      .corpsPropos,
-      .corpsPropos1 {
-        font-size: 28px;
-        text-align: center;
-        background: #a5c1dd33;
-        padding: 15px;
-        margin-top: 30px;
-      }
       .corpsSect {
         margin: 20px auto;
         max-width: 1000px;
@@ -234,13 +250,20 @@
         line-height: 1.8;
       }
 
-      /* Styles pour la section commentaires et likes des résultats */
+      /* --- STYLES RÉSULTATS, LIKES & COMMENTAIRES --- */
       .result-item {
         background: white;
         padding: 20px;
         margin-bottom: 20px;
         border-radius: 8px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        border-left: 4px solid var(--benin-green);
+      }
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
       }
       .result-actions {
         display: flex;
@@ -250,20 +273,24 @@
       }
       .btn-like,
       .btn-dislike {
-        background: none;
+        background: #fff;
         border: 1px solid #ccc;
-        padding: 5px 12px;
-        border-radius: 4px;
+        padding: 6px 14px;
+        border-radius: 6px;
         cursor: pointer;
         font-weight: 600;
-        transition: background 0.2s;
+        transition: all 0.2s;
       }
-      .btn-like:hover {
+      .btn-like:hover,
+      .btn-like.active-vote {
         background-color: #e1f5fe;
+        border-color: #0288d1;
         color: #0288d1;
       }
-      .btn-dislike:hover {
+      .btn-dislike:hover,
+      .btn-dislike.active-vote {
         background-color: #ffebee;
+        border-color: #c62828;
         color: #c62828;
       }
       .comments-section {
@@ -274,7 +301,16 @@
       .comments-list {
         font-size: 14px;
         margin-bottom: 10px;
-        color: #555;
+        color: #444;
+      }
+      .comment-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f9f9f9;
+        padding: 6px 10px;
+        border-radius: 5px;
+        margin-bottom: 6px;
       }
       .comment-input-group {
         display: flex;
@@ -295,7 +331,216 @@
         cursor: pointer;
       }
 
-      /* Formulaire Devenir Membre */
+      /* --- CARTES PROCHAINS MATCHS --- */
+      .match-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        border-left: 5px solid var(--benin-gold);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* --- FENÊTRE MODALE ADMINISTRATEUR --- */
+      .admin-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 20000;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .admin-modal-overlay.is-open {
+        display: flex;
+      }
+      .admin-modal-box {
+        background: #ffffff;
+        width: 100%;
+        max-width: 440px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        position: relative;
+        border-top: 5px solid var(--benin-green);
+      }
+      .admin-modal-close {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        background: none;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        color: #666;
+      }
+      .admin-modal-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-right: 25px;
+      }
+      .admin-modal-top-bar h3 {
+        margin: 0;
+        color: var(--benin-green);
+        font-size: 18px;
+      }
+      .btn-switch-register {
+        background-color: var(--benin-gold);
+        color: #fff;
+        border: none;
+        padding: 7px 13px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .btn-switch-register:hover {
+        background-color: #d68910;
+      }
+      .admin-modal-box form {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .admin-status-msg {
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 13.5px;
+        display: none;
+      }
+      .admin-status-msg.error {
+        display: block;
+        background: #ffebee;
+        color: #b71c1c;
+        border: 1px solid #ef9a9a;
+      }
+      .admin-status-msg.success {
+        display: block;
+        background: #e8f5e9;
+        color: #1b5e20;
+        border: 1px solid #a5d6a7;
+      }
+      .admin-status-msg.warning {
+        display: block;
+        background: #fff8e1;
+        color: #8d6e00;
+        border: 1px solid #ffe082;
+      }
+
+      /* --- PANNEAU TABLEAU DE BORD ADMINISTRATEUR --- */
+      .admin-panel-header {
+        background: var(--benin-green);
+        color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .admin-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .admin-tab-btn {
+        padding: 10px 16px;
+        border: 1px solid var(--benin-green);
+        background: #fff;
+        color: var(--benin-green);
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .admin-tab-btn.active {
+        background: var(--benin-green);
+        color: #fff;
+      }
+      .admin-tab-pane {
+        display: none;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+      .admin-tab-pane.active {
+        display: block;
+      }
+      .adhesion-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 14px;
+        background: #fafafa;
+      }
+      .adhesion-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-accept {
+        background: #2e7d32;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-reject {
+        background: #c62828;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-delete-small {
+        background: #e53935;
+        color: #fff;
+        border: none;
+        padding: 4px 9px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .badge-statut {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .badge-en_attente {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .badge-acceptee {
+        background: #d4edda;
+        color: #155724;
+      }
+      .badge-rejetee {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      /* Formulaire Devenir Membre & Inputs */
       .form-container {
         display: flex;
         justify-content: center;
@@ -324,6 +569,9 @@
       }
       input[type="text"],
       input[type="tel"],
+      input[type="password"],
+      input[type="date"],
+      input[type="time"],
       textarea,
       input[type="file"] {
         width: 100%;
@@ -423,7 +671,6 @@
         color: var(--benin-gold);
         padding-left: 3px;
       }
-      /* Style pour le bouton Flèche Retour en haut dans le footer */
       .back-to-top-btn {
         background: none;
         border: none;
@@ -457,62 +704,27 @@
       .footer-bottom a:hover {
         color: var(--benin-gold);
       }
-      @media (max-width: 768px) {
-        header {
-          flex-direction: column;
-          padding: 10px;
-          position: relative;
-        }
-        .main-nav {
-          margin-left: 0;
-        }
-        .main-content {
-          padding-top: 10px;
-        }
-        .main-nav ul {
-          flex-direction: column;
-          align-items: center;
-          gap: 5px;
-          padding: 10px 0;
-        }
-        .footer-columns {
-          grid-template-columns: 1fr;
-          text-align: center;
-        }
-        .footer-bottom {
-          flex-direction: column;
-          text-align: center;
-          gap: 10px;
-        }
-        form {
-          padding: 20px;
-        }
-      }
 
-      /* --- ADAPTATION RESPONSIVE : AJOUTS SANS SUPPRESSION DU CONTENU --- */
+      /* --- ADAPTATION RESPONSIVE --- */
       html {
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
       }
-
       body {
         width: 100%;
         max-width: 100%;
         overflow-x: hidden;
       }
-
       img,
       video,
       audio {
         max-width: 100%;
       }
-
       .imgASA img {
         display: block;
         width: 100%;
         height: auto;
       }
-
       .mobile-menu-toggle {
         display: none;
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -526,30 +738,16 @@
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
-        -webkit-tap-highlight-color: transparent;
       }
-
-      .mobile-menu-toggle:focus-visible,
-      .main-nav a:focus-visible,
-      .main-nav span:focus-visible,
-      button:focus-visible,
-      input:focus-visible,
-      textarea:focus-visible {
-        outline: 3px solid var(--benin-gold);
-        outline-offset: 2px;
-      }
-
       .gallery-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
         gap: 16px;
         align-items: start;
       }
-
       .gallery-grid h2 {
         grid-column: 1 / -1;
       }
-
       .gallery-grid img {
         display: block;
         width: 100%;
@@ -557,50 +755,10 @@
         height: auto;
         margin: 0;
       }
-
       audio,
       video {
         display: block;
         width: 100%;
-      }
-
-      .container-box,
-      .corpsSect,
-      .form-container,
-      .footer-container {
-        min-width: 0;
-      }
-
-      .corpsSect {
-        overflow-wrap: anywhere;
-      }
-
-      .result-actions {
-        flex-wrap: wrap;
-      }
-
-      .comment-input-group {
-        width: 100%;
-        flex-wrap: wrap;
-      }
-
-      .comment-input-group input {
-        min-width: 0;
-        flex: 1 1 180px;
-      }
-
-      .comment-input-group button {
-        min-height: 40px;
-      }
-
-      form {
-        min-width: 0;
-      }
-
-      input,
-      textarea,
-      button {
-        max-width: 100%;
       }
 
       @media (max-width: 1024px) {
@@ -611,20 +769,17 @@
           right: 0;
           width: 100%;
           min-height: 68px;
-          height: auto;
           padding: 8px 14px;
           flex-direction: row;
           justify-content: space-between;
           align-items: center;
           gap: 10px;
         }
-
         .logo-section {
           width: 62px;
           height: 48px;
           flex: 0 0 62px;
         }
-
         .logo-section img {
           top: -5px;
           left: 0;
@@ -632,47 +787,36 @@
           height: 70px;
           margin-top: 0;
         }
-
         .mobile-menu-toggle {
           display: inline-flex;
           order: 2;
         }
-
         .main-nav {
           display: none;
           position: absolute;
           top: 100%;
           left: 0;
           width: 100%;
-          max-height: calc(100vh - 68px);
           max-height: calc(100dvh - 68px);
           overflow-y: auto;
-          overscroll-behavior: contain;
           margin: 0;
           padding: 8px 0 14px;
           background: var(--benin-green);
           box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
           order: 4;
         }
-
         .main-nav.is-open {
           display: block;
         }
-
         .main-nav ul {
-          display: flex;
           flex-direction: column;
           align-items: stretch;
           gap: 0;
           width: 100%;
-          margin: 0;
-          padding: 0;
         }
-
         .main-nav ul li {
           width: 100%;
         }
-
         .main-nav .nav-link,
         .main-nav span {
           display: flex;
@@ -681,347 +825,58 @@
           width: 100%;
           min-height: 48px;
           padding: 13px 20px;
-          font-size: 14px;
-          text-align: left;
         }
-
-        .main-nav .nav-link:hover {
-          background: rgba(255, 255, 255, 0.08);
+        .btn-admin-nav {
+          margin: 8px 20px;
+          width: calc(100% - 40px) !important;
+          justify-content: center !important;
         }
-
-        .main-nav .nav-item-dropdown {
-          position: static;
-        }
-
         .main-nav .nav-item-dropdown:hover .dropdown-content {
           display: none;
         }
-
         .main-nav .nav-item-dropdown.is-open > .dropdown-content {
           display: block;
         }
-
         .main-nav .dropdown-content {
-          display: none;
           position: static;
           width: 100%;
-          min-width: 0;
-          padding: 0;
-          border-radius: 0;
           background: rgba(0, 0, 0, 0.14);
           box-shadow: none;
         }
-
         .main-nav .dropdown-content a {
-          min-height: 44px;
           padding: 12px 20px 12px 38px;
           color: #fff;
-          font-size: 14px;
         }
-
-        .main-nav .dropdown-content a:hover {
-          color: var(--benin-gold);
-          background: rgba(255, 255, 255, 0.08);
-        }
-
         .header-right {
           order: 3;
           margin-left: auto;
           gap: 9px;
         }
-
-        .social-icons {
-          padding: 7px 9px;
-          gap: 9px;
-        }
-
-        .social-icons a {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          min-width: 24px;
-          min-height: 24px;
-        }
-
-        #toggle-search:checked ~ .search-box {
-          width: min(30vw, 150px);
-          min-width: 90px;
-          padding: 7px 8px;
-        }
-
         .main-content {
           padding-top: 82px;
-        }
-
-        .content-section {
-          padding: 24px 4%;
-        }
-
-        .container-box {
-          width: 100%;
-          max-width: 900px;
-        }
-
-        .corpsSect {
-          padding: 0 4%;
-          font-size: 17px;
-          line-height: 1.7;
-        }
-
-        .corpsPropos,
-        .corpsPropos1 {
-          font-size: clamp(19px, 4vw, 28px);
-        }
-
-        .footer-container {
-          padding: 36px 18px 18px;
         }
       }
 
       @media (max-width: 600px) {
-        header {
-          padding: 7px 10px;
-          gap: 7px;
-        }
-
-        .logo-section {
-          width: 52px;
-          flex-basis: 52px;
-        }
-
-        .logo-section img {
-          width: 62px;
-          height: 62px;
-        }
-
-        .mobile-menu-toggle {
-          width: 42px;
-          height: 42px;
-          font-size: 19px;
-        }
-
-        .header-right {
-          gap: 7px;
-        }
-
-        .social-icons {
-          padding: 6px 7px;
-          gap: 6px;
-        }
-
-        .social-icons a {
-          min-width: 22px;
-          min-height: 24px;
-          font-size: 13px;
-        }
-
-        .search-icon {
-          font-size: 17px;
-          padding: 8px 2px;
-        }
-
-        #toggle-search:checked ~ .search-box {
-          position: absolute;
-          top: calc(100% + 8px);
-          right: 10px;
-          width: min(65vw, 220px);
-          min-width: 0;
-          padding: 9px 10px;
-          margin-left: 0;
-          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-        }
-
-        .main-content {
-          padding-top: 76px;
-        }
-
         .content-section {
           padding: 20px 14px;
         }
-
-        .container-box h1 {
-          font-size: clamp(23px, 6vw, 30px);
-          line-height: 1.25;
-        }
-
-        .container-box h2,
-        .corpsSect h2 {
-          font-size: clamp(20px, 5.2vw, 26px);
-          line-height: 1.3;
-        }
-
-        .corpsSect {
-          padding: 0 15px;
-          margin: 18px auto;
-          font-size: 15.5px;
-          line-height: 1.65;
-          text-align: left;
-        }
-
-        .corpsSect h3 {
-          font-size: 19px;
-        }
-
-        .corpsSect ul,
-        .container-box ul {
-          padding-left: 22px;
-        }
-
-        .result-item {
-          padding: 14px;
-        }
-
-        .result-actions {
-          gap: 8px;
-        }
-
-        .btn-like,
-        .btn-dislike {
-          flex: 1 1 135px;
-          min-height: 42px;
-          padding: 8px 9px;
-          font-size: 13px;
-        }
-
-        .comment-input-group {
-          flex-direction: column;
-          gap: 8px;
-        }
-
-        .comment-input-group input,
-        .comment-input-group button {
-          width: 100%;
-          min-height: 44px;
-          font-size: 14px;
-        }
-
-        .form-container {
-          padding: 10px 0;
-        }
-
         form {
           padding: 20px 15px;
-          border-radius: 12px;
         }
-
-        form h2 {
-          font-size: 21px;
-          line-height: 1.3;
+        .comment-input-group {
+          flex-direction: column;
         }
-
-        input[type="text"],
-        input[type="tel"],
-        textarea,
-        input[type="file"] {
-          padding: 11px;
-          font-size: 16px;
-        }
-
-        .radio-group {
-          flex-wrap: wrap;
-          gap: 14px;
-        }
-
-        button[type="submit"] {
-          min-height: 48px;
-        }
-
-        .gallery-grid {
-          grid-template-columns: 1fr;
-          gap: 12px;
-        }
-
-        .footer {
-          margin-top: 35px;
-        }
-
-        .footer-container {
-          padding: 30px 16px 16px;
-        }
-
         .footer-columns {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 22px 14px;
-          text-align: left;
-          margin-bottom: 28px;
         }
-
-        .footer-col h3 {
-          font-size: 12px;
-          line-height: 1.4;
-        }
-
-        .footer-col ul li a {
-          font-size: 13px;
-        }
-
         .footer-bottom {
           flex-direction: column;
           text-align: center;
           gap: 8px;
-          line-height: 1.5;
         }
       }
-
-      @media (max-width: 360px) {
-        header {
-          padding-left: 7px;
-          padding-right: 7px;
-          gap: 5px;
-        }
-
-        .logo-section {
-          width: 46px;
-          flex-basis: 46px;
-        }
-
-        .logo-section img {
-          width: 56px;
-          height: 56px;
-        }
-
-        .header-right {
-          gap: 5px;
-        }
-
-        .social-icons {
-          gap: 4px;
-          padding: 5px;
-        }
-
-        .social-icons a {
-          min-width: 20px;
-        }
-
-        .mobile-menu-toggle {
-          width: 39px;
-          height: 39px;
-        }
-
-        .footer-columns {
-          grid-template-columns: 1fr;
-          text-align: center;
-        }
-
-        .footer-col .back-to-top-btn {
-          margin: 0 auto;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          transition-duration: 0.01ms !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-        }
-      }
-
     </style>
   </head>
   <body>
@@ -1070,6 +925,11 @@
             </div>
           </li>
           <li><a href="#" class="nav-link" id="membres">DEVENIR MEMBRE</a></li>
+          <li>
+            <a href="#" class="nav-link btn-admin-nav" id="btn-admin-open">
+              <i class="fas fa-user-shield"></i> <span id="admin-nav-label">COMPTE ADMINISTRATEUR</span>
+            </a>
+          </li>
         </ul>
       </nav>
       <div class="header-right">
@@ -1094,77 +954,212 @@
       </div>
     </header>
 
+    <!-- PETITE FENÊTRE MODALE COMPTE ADMINISTRATEUR -->
+    <div id="admin-modal" class="admin-modal-overlay" role="dialog" aria-modal="true">
+      <div class="admin-modal-box">
+        <button type="button" class="admin-modal-close" id="admin-modal-close" aria-label="Fermer">&times;</button>
+
+        <!-- Vue 1 : Connexion Administrateur + bouton S'inscrire -->
+        <div id="admin-login-view">
+          <div class="admin-modal-top-bar">
+            <h3><i class="fas fa-lock"></i> Espace Administrateur</h3>
+            <button type="button" class="btn-switch-register" id="btn-show-register">
+              S'inscrire
+            </button>
+          </div>
+          <form id="form-admin-login">
+            <label for="admin-login-id">Identifiant *</label>
+            <input
+              type="text"
+              id="admin-login-id"
+              placeholder="Entrez votre identifiant"
+              required
+            />
+            <label for="admin-login-pwd">Mot de passe *</label>
+            <input
+              type="password"
+              id="admin-login-pwd"
+              placeholder="Entrez votre mot de passe"
+              required
+            />
+            <button type="submit">Se connecter</button>
+          </form>
+        </div>
+
+        <!-- Vue 2 : Inscription Administrateur -->
+        <div id="admin-register-view" style="display: none;">
+          <div class="admin-modal-top-bar">
+            <h3><i class="fas fa-user-plus"></i> Inscription Admin</h3>
+            <button type="button" class="btn-switch-register" id="btn-show-login" style="background-color: var(--benin-green);">
+              Connexion
+            </button>
+          </div>
+          <form id="form-admin-register">
+            <label for="reg-admin-nom">Nom *</label>
+            <input type="text" id="reg-admin-nom" required maxlength="50" />
+
+            <label for="reg-admin-prenom">Prénom *</label>
+            <input type="text" id="reg-admin-prenom" required maxlength="50" />
+
+            <label for="reg-admin-contact">Contact *</label>
+            <input type="tel" id="reg-admin-contact" placeholder="+229 ..." required />
+
+            <label for="reg-admin-fonction">Fonction *</label>
+            <input type="text" id="reg-admin-fonction" placeholder="Ex: Président, Secrétaire Général..." required />
+
+            <label for="reg-admin-id">Identifiant choisi *</label>
+            <input type="text" id="reg-admin-id" placeholder="Identifiant de connexion" required />
+
+            <label for="reg-admin-pwd">Mot de passe choisi *</label>
+            <input type="password" id="reg-admin-pwd" placeholder="Mot de passe" required />
+
+            <label for="reg-admin-signature">Signature à importer * (PNG, JPG, PDF)</label>
+            <input type="file" id="reg-admin-signature" accept=".png,.jpg,.jpeg,.pdf" required />
+
+            <button type="submit">Envoyer la demande à Supabase</button>
+          </form>
+        </div>
+
+        <div id="admin-modal-msg" class="admin-status-msg"></div>
+      </div>
+    </div>
+
     <!-- CONTENU PRINCIPAL -->
     <main class="main-content">
+      <!-- TABLEAU DE BORD ADMINISTRATEUR (Visible uniquement après connexion validée par Supabase) -->
+      <section id="admin-dashboard" class="content-section">
+        <div class="container-box">
+          <div class="admin-panel-header">
+            <div>
+              <h2 style="color: #fff; margin: 0 0 5px 0;">
+                <i class="fas fa-shield-alt"></i> Panneau d'Administration ASA FC
+              </h2>
+              <p id="admin-welcome-info" style="margin: 0; font-size: 14px; opacity: 0.9;"></p>
+            </div>
+            <button type="button" id="btn-admin-logout" class="btn-reject">
+              <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+          </div>
+
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-tab="tab-adhesions">
+              <i class="fas fa-users"></i> Demandes d'adhésion
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-matchs">
+              <i class="fas fa-calendar-plus"></i> Planifier Matchs
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-resultats">
+              <i class="fas fa-futbol"></i> Résultats & Commentaires
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-contenus">
+              <i class="fas fa-edit"></i> Modifier Contenu du Site
+            </button>
+          </div>
+
+          <!-- Onglet 1 : Demandes d'adhésion -->
+          <div id="tab-adhesions" class="admin-tab-pane active">
+            <h3>Demandes d'adhésion reçues</h3>
+            <div id="admin-adhesions-list">Chargement des demandes...</div>
+          </div>
+
+          <!-- Onglet 2 : Planifier les matchs à venir -->
+          <div id="tab-matchs" class="admin-tab-pane">
+            <h3>Planifier un prochain match</h3>
+            <form id="form-admin-add-match" style="max-width: 100%; box-shadow: none; padding: 10px 0;">
+              <label for="match-adversaire">Équipe adverse *</label>
+              <input type="text" id="match-adversaire" placeholder="Ex: Étoile FC de Lokossa" required />
+              <label for="match-date">Date du match *</label>
+              <input type="date" id="match-date" required />
+              <label for="match-heure">Heure *</label>
+              <input type="time" id="match-heure" required />
+              <label for="match-lieu">Lieu / Terrain *</label>
+              <input type="text" id="match-lieu" placeholder="Terrain DDPR Mono" required />
+              <button type="submit">Publier le match</button>
+            </form>
+            <hr />
+            <h4>Matchs actuellement programmés</h4>
+            <div id="admin-matchs-list"></div>
+          </div>
+
+          <!-- Onglet 3 : Ajouter un résultat et modérer les commentaires -->
+          <div id="tab-resultats" class="admin-tab-pane">
+            <h3>Publier un nouveau résultat de match</h3>
+            <form id="form-admin-add-resultat" style="max-width: 100%; box-shadow: none; padding: 10px 0;">
+              <label for="resultat-titre">Intitulé et score du match *</label>
+              <input type="text" id="resultat-titre" placeholder="Ex: Match amical : ASA FC 3 - 1 Lion FC" required />
+              <button type="submit">Publier ce résultat</button>
+            </form>
+            <hr />
+            <h4>Modération des résultats et commentaires</h4>
+            <div id="admin-resultats-moderation"></div>
+          </div>
+
+          <!-- Onglet 4 : Modifier le contenu textuel du site -->
+          <div id="tab-contenus" class="admin-tab-pane">
+            <h3>Modifier les textes du site</h3>
+            <label for="edit-propos-html">Texte de présentation (Section « À propos » de l'accueil)</label>
+            <textarea id="edit-propos-html" rows="8"></textarea>
+            <button type="button" id="btn-save-propos" class="btn-accept" style="margin-top: 10px; padding: 12px 20px;">
+              Enregistrer les modifications de l'accueil
+            </button>
+
+            <label for="edit-historique-html" style="margin-top: 25px;">Texte de la section « Historique »</label>
+            <textarea id="edit-historique-html" rows="8"></textarea>
+            <button type="button" id="btn-save-historique" class="btn-accept" style="margin-top: 10px; padding: 12px 20px;">
+              Enregistrer les modifications de l'historique
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- Section Historique -->
       <section id="historique" class="content-section">
         <div class="container-box">
           <h1>Historique de l'ASA FC</h1>
-          <ul>
-            <li>
-              <strong>Création et Origines (2003) :</strong> L'Association
-              Sportive d’Agnivedji Football Club (ASA FC) a vu le jour en 2003
-              grâce à l'initiative d'un groupe de passionnés de football
-              originaires du quartier Agnivedji et des environs. Unis par
-              l'amour du ballon rond et le désir de créer un cadre de
-              rassemblement sain, ils posent les bases de ce qui allait devenir
-              une grande famille sportive.
-            </li>
-            <li>
-              <strong>Évolution et Structuration :</strong> Au fil des années,
-              le club a su grandir et fédérer au-delà du cercle initial d'amis.
-              Pour répondre aux exigences de pérennité, l'association a
-              structuré son fonctionnement autour de valeurs fortes : la
-              fraternité, l'amour et le développement.
-            </li>
-            <li>
-              <strong>Mise en conformité institutionnelle :</strong> Dans une
-              dynamique de professionnalisation et de respect des lois en
-              vigueur, l'ASA FC a procédé à l'adoption de ses statuts et de son
-              règlement intérieur lors de son Assemblée Générale Extraordinaire
-              de mise en conformité, consolidant ainsi son statut d'association
-              sportive apolitique et à but non lucratif.
-            </li>
-            <li>
-              <strong>Aujourd'hui :</strong> Plus de deux décennies après sa
-              fondation, l'ASA FC s'est imposée comme un acteur incontournable
-              du sport de masse et d'entretien à Lokossa, réunissant des membres
-              autour de valeurs de solidarité, de fitness, de marche et de
-              compétitions amicales.
-            </li>
-          </ul>
+          <div id="historique-dynamic-content">
+            <ul>
+              <li>
+                <strong>Création et Origines (2003) :</strong> L'Association
+                Sportive d’Agnivedji Football Club (ASA FC) a vu le jour en 2003
+                grâce à l'initiative d'un groupe de passionnés de football
+                originaires du quartier Agnivedji et des environs. Unis par
+                l'amour du ballon rond et le désir de créer un cadre de
+                rassemblement sain, ils posent les bases de ce qui allait devenir
+                une grande famille sportive.
+              </li>
+              <li>
+                <strong>Évolution et Structuration :</strong> Au fil des années,
+                le club a su grandir et fédérer au-delà du cercle initial d'amis.
+                Pour répondre aux exigences de pérennité, l'association a
+                structuré son fonctionnement autour de valeurs fortes : la
+                fraternité, l'amour et le développement.
+              </li>
+              <li>
+                <strong>Mise en conformité institutionnelle :</strong> Dans une
+                dynamique de professionnalisation et de respect des lois en
+                vigueur, l'ASA FC a procédé à l'adoption de ses statuts et de son
+                règlement intérieur lors de son Assemblée Générale Extraordinaire
+                de mise en conformité, consolidant ainsi son statut d'association
+                sportive apolitique et à but non lucratif.
+              </li>
+              <li>
+                <strong>Aujourd'hui :</strong> Plus de deux décennies après sa
+                fondation, l'ASA FC s'est imposée comme un acteur incontournable
+                du sport de masse et d'entretien à Lokossa, réunissant des membres
+                autour de valeurs de solidarité, de fitness, de marche et de
+                compétitions amicales.
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- Section Résultats avec Module de Likes et Commentaires -->
+      <!-- Section Résultats avec Module de Likes et Commentaires persistants (Supabase) -->
       <section id="resultat" class="content-section">
         <div class="container-box">
           <h2>Résultats des Matchs</h2>
-          <div class="resultats-list">
-            <!-- Exemple de résultat interactif -->
-            <div class="result-item">
-              <p>
-                <strong>Match amical - Saison 2026 :</strong> ASA FC 1 - 1
-                Étoile FC
-              </p>
-              <div class="result-actions">
-                <button class="btn-like" onclick="incrementerLike(this)">
-                  👍 J'aime (<span class="like-count">0</span>)
-                </button>
-                <button class="btn-dislike" onclick="incrementerDislike(this)">
-                  👎 Je n'aime pas (<span class="dislike-count">0</span>)
-                </button>
-              </div>
-              <div class="comments-section">
-                <div class="comments-list">
-                  Aucun commentaire pour le moment.
-                </div>
-                <div class="comment-input-group">
-                  <input type="text" placeholder="Ajouter un commentaire..." />
-                  <button onclick="ajouterCommentaire(this)">Envoyer</button>
-                </div>
-              </div>
-            </div>
+          <div id="resultats-list" class="resultats-list">
+            <p>Chargement des résultats...</p>
           </div>
         </div>
       </section>
@@ -1214,20 +1209,17 @@
       <section id="match" class="content-section">
         <div class="container-box">
           <h2>Prochain(s) Match(s)</h2>
-          <p>Aucun match pour le moment.</p>
+          <div id="prochains-matchs-list">
+            <p>Aucun match pour le moment.</p>
+          </div>
         </div>
       </section>
 
-      <!-- Section Devenir Membre (Formulaire) -->
+      <!-- Section Devenir Membre (Formulaire connecté à Supabase) -->
       <section id="membre" class="content-section">
         <div class="form-container">
-          <form
-            action="traitement.php"
-            method="POST"
-            enctype="multipart/form-data"
-          >
+          <form id="form-adhesion-membre">
             <h2>Formulaire d'adhésion ASA</h2>
-            <input type="hidden" name="csrf_token" value="" />
             <label for="nom">Nom *</label>
             <input
               type="text"
@@ -1298,17 +1290,18 @@
                 ><input type="radio" name="lu_textes" value="non" /> Non</label
               >
             </div>
-            <button type="submit">Envoyer</button>
+            <button type="submit" id="btn-submit-adhesion">Envoyer</button>
+            <div id="adhesion-feedback" class="admin-status-msg"></div>
           </form>
         </div>
       </section>
 
-      <!-- Accueil par défaut (Texte mis à jour avec la rubrique À propos) -->
+      <!-- Accueil par défaut -->
       <div id="imagesASA" class="imgASA">
         <img src="ASA1.png" alt="Bannière ASA 1" />
       </div>
       <div id="propos" class="corpstout">
-        <section class="corpsSect">
+        <section class="corpsSect" id="propos-dynamic-content">
           <h2>Bienvenue sur la page officielle de l'ASA FC</h2>
           <h3>À propos</h3>
           <p>
@@ -1380,7 +1373,6 @@
       <div class="footer-container">
         <div class="footer-columns">
           <div class="footer-col">
-            <!-- Remplacement du texte "ACCUEIL" par une flèche de retour en haut -->
             <button class="back-to-top-btn accueil">
               <i class="fas fa-arrow-up"></i>
             </button>
