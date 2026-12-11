@@ -3,7 +3,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // =========================================================================
 // CONFIGURATION SUPABASE (Remplacez par vos identifiants de projet Supabase)
 // =========================================================================
-const SUPABASE_URL = "https://fatcxanydjqffmpvcvnl.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://fatcxanydjqffmpvcvnl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_07Et3XLO4rWmZRoBVzmzsg_0Y47-MLZ";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
