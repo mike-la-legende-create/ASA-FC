@@ -4,7 +4,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // CONFIGURATION SUPABASE (Remplacez par vos identifiants de projet Supabase)
 // =========================================================================
 const SUPABASE_URL = "https://fatcxanydjqffmpvcvnl.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_07Et3XLO4rWmZRoBVzmzsg_0Y47-MLZ";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhdGN4YW55ZGpxZmZtcHZjdm5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzU0NDMsImV4cCI6MjExMjU1MTQ0M30.TIKk3GyVM2q7qkUEau7kmJ6OUnLWtw2jOuiREZw4Pt4";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // =========================================================================
